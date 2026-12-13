@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiDroid | Optimización Profesional para Android Gama Baja</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        android: {
+                            DEFAULT: '#3DDC84',
+                            dark: '#2BB669',
+                            glow: 'rgba(61, 220, 132, 0.15)'
+                        },
+                        cyber: {
+                            DEFAULT: '#00E5FF',
+                            dark: '#00B8D4'
+                        },
+                        darkbg: {
+                            950: '#070A0E',
+                            900: '#0D1117',
+                            800: '#161B22',
+                            700: '#21262D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070A0E;
+            color: #F0F6FC;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(22, 27, 34, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand-btn.active {
+            background: linear-gradient(135deg, rgba(61, 220, 132, 0.18), rgba(0, 229, 255, 0.12));
+            border-color: #3DDC84;
+            box-shadow: 0 0 20px rgba(61, 220, 132, 0.2);
+        }
+        .step-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(61, 220, 132, 0.35);
+        }
+        .step-completed {
+            opacity: 0.72;
+            border-color: rgba(61, 220, 132, 0.4) !important;
+            background: rgba(13, 17, 23, 0.9);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070A0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #21262D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3DDC84;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .bg-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-android selection:text-darkbg-950 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-android/10 rounded-full blur-3xl bg-glow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyber/10 rounded-full blur-3xl bg-glow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Sticky Navbar & Live Progress Bar -->
+    <header class="sticky top-0 z-50 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-android to-cyber flex items-center justify-center text-darkbg-950 font-extrabold shadow-lg shadow-android/20">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-100 to-android bg-clip-text text-transparent">
+                        OptiDroid
+                    </span>
+                    <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-android/15 text-android border border-android/30">
+                        Pro Edition
+                    </span>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                    <a href="#marca" class="hover:text-android transition-colors">1. Tu Marca</a>
+                    <a href="#guia" class="hover:text-android transition-colors">2. Guía Paso a Paso</a>
+                    <a href="#apps" class="hover:text-android transition-colors">3. Apps Recomendadas</a>
+                    <a href="#consejos" class="hover:text-android transition-colors">4. Tips Extra</a>
+                </nav>
+
+                <!-- Mini Progress Indicator -->
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <div class="text-[11px] text-gray-400 font-medium">Progreso</div>
+                        <div class="text-sm font-bold text-android" id="header-progress-text">0%</div>
+                    </div>
+                    <button onclick="resetProgress()" title="Reiniciar progreso" class="p-2 rounded-lg bg-darkbg-700/70 hover:bg-red-500/20 hover:text-red-400 text-gray-400 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Top Ultra-thin Progress Line -->
+        <div class="w-full h-1 bg-darkbg-800">
+            <div id="top-progress-bar" class="h-full bg-gradient-to-r from-android to-cyber transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 space-y-20">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto space-y-6 pt-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-darkbg-800 border border-white/10 text-xs font-medium text-cyber">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-android"></i>
+                <span>Sin Root • 100% Seguro • Para 1GB, 2GB, 3GB y 4GB de RAM</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                Devuélvele la fluidez a tu <span class="bg-gradient-to-r from-android to-cyber bg-clip-text text-transparent">Android gama baja</span>
+            </h1>
+            <p class="text-base sm:text-lg text-gray-400 leading-relaxed">
+                Elimina el lag, libera memoria RAM, reduce el calentamiento y acelera las animaciones con nuestra guía personalizada según el fabricante de tu teléfono.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <a href="#marca" class="px-6 py-3.5 rounded-xl bg-android hover:bg-android-dark text-darkbg-950 font-bold text-sm sm:text-base shadow-lg shadow-android/25 transition-all flex items-center gap-2">
+                    <span>Comenzar Optimización</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#apps" class="px-6 py-3.5 rounded-xl bg-darkbg-800 hover:bg-darkbg-700 border border-white/10 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-cyber"></i>
+                    <span>Ver Apps Seguras</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- STEP 1: Brand Selector -->
+        <section id="marca" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-android">Paso 1 de 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">¿Qué marca de Android tienes?</h2>
+                    <p class="text-gray-400 text-sm sm:text-base mt-1">Selecciona tu fabricante para desbloquear los ajustes ocultos específicos de su capa de personalización.</p>
+                </div>
+                <!-- Search Brand Filter -->
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="brand-search" placeholder="Buscar marca (ej. Xiaomi, Samsung...)" 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-darkbg-800 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-android transition-colors">
+                </div>
+            </div>
+
+            <!-- Brands Grid -->
+            <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- STEP 2: Interactive Checklist & Optimization Guide -->
+        <section id="guia" class="scroll-mt-24 space-y-8">
+            <!-- Selected Brand Banner & Progress Card -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border border-android/30 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-android/5 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-md bg-android/20 text-android text-xs font-bold uppercase tracking-wider" id="selected-os-badge">One UI</span>
+                            <span class="text-xs text-gray-400">Plan de optimización activo</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white" id="selected-brand-title">Guía para Samsung</h2>
+                        <p class="text-sm text-gray-300 max-w-2xl" id="selected-brand-desc">
+                            Sigue cada tarjeta y marca la casilla al completarla. Hemos combinado los trucos exclusivos de tu marca con los ajustes universales de Android.
+                        </p>
+                    </div>
+
+                    <!-- Progress Meter Box -->
+                    <div class="bg-darkbg-900/90 border border-white/10 rounded-xl p-4 sm:p-5 min-w-[260px] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-400 uppercase">Nivel de Fluidez</span>
+                            <span class="text-lg font-extrabold text-android" id="card-progress-percent">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-darkbg-700 rounded-full overflow-hidden">
+                            <div id="card-progress-bar" class="h-full bg-gradient-to-r from-android to-cyber rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span id="steps-counter">0 de 0 pasos completados</span>
+                            <span id="status-label" class="text-cyber font-medium">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs for Steps -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterSteps('all')" id="tab-all" class="step-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-android text-darkbg-950 transition-all">
+                    Todos los pasos
+                </button>
+                <button onclick="filterSteps('brand')" id="tab-brand" class="step-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkbg-800 text-gray-300 hover:bg-darkbg-700 border border-white/10 transition-all">
+                    Exclusivos de tu marca
+                </button>
+                <button onclick="filterSteps('universal')" id="tab-universal" class="step-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkbg-800 text-gray-300 hover:bg-darkbg-700 border border-white/10 transition-all">
+                    Universales (Opciones de Desarrollador)
+                </button>
+            </div>
+
+            <!-- Steps Container -->
+            <div id="steps-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- STEP 3: Recommended Apps Section -->
+        <section id="apps" class="scroll-mt-24 space-y-10">
+            <div class="border-b border-white/10 pb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyber">Herramientas Verificadas</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Aplicaciones Recomendadas y Ligeras</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-1">Software probado, sin publicidad invasiva y diseñado para consumir el mínimo de RAM y batería.</p>
+            </div>
+
+            <!-- Warning Banner about Fake Boosters -->
+            <div class="rounded-2xl bg-red-950/30 border border-red-500/40 p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4">
+                <div class="p-3 rounded-xl bg-red-500/20 text-red-400 shrink-0">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 class="text-base sm:text-lg font-bold text-red-300">¡Cuidado con los "Optimizadores Milagrosos" y Antivirus Pesados!</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Nunca instales apps llamadas <em>"Super RAM Booster"</em>, <em>"Clean Master"</em>, <em>"Phone Cooler"</em> o antivirus gratuitos llenos de anuncios. Estas apps funcionan 24/7 en segundo plano, <strong>consumen más RAM de la que liberan</strong>, drenan tu batería y llenan tu pantalla de publicidad. En Android moderno, cerrar apps a la fuerza todo el tiempo obliga al CPU a gastar el doble de energía para volver a abrirlas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Apps Categories Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="apps-categories-grid">
+                <!-- Category 1: Storage & Cleaning -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div class="p-2.5 rounded-xl bg-android/15 text-android">
+                            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Liberar Espacio y Limpieza Profunda</h3>
+                            <p class="text-xs text-gray-400">Elimina archivos basura, caché oculta y duplicados</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-white text-sm">Files by Google</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-android/20 text-android font-semibold">Oficial • Gratis</span>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Gestor ligero oficial de Google. Detecta memes duplicados, archivos residuales de apps desinstaladas y videos pesados de WhatsApp con un toque.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-white text-sm">SD Maid SE (System Cleaner)</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyber/20 text-cyber font-semibold">Open Source • Pro</span>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">La herramienta más respetada por expertos. Limpia carpetas vacías, cadáveres de aplicaciones y cachés del sistema sin anuncios ni rastreadores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Hardware Monitoring (CPU, GPU, RAM) -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div class="p-2.5 rounded-xl bg-cyber/15 text-cyber">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Monitoreo de CPU, GPU, RAM y Batería</h3>
+                            <p class="text-xs text-gray-400">Diagnostica qué componente causa el cuello de botella</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">DevCheck Hardware & System Info</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-android/20 text-android font-semibold">Ultra Ligera</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">Muestra en tiempo real las frecuencias de cada núcleo del CPU, carga de GPU, temperatura térmica (si supera 42°C el teléfono baja su velocidad) y salud real de la batería.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">CPU-Z / Castro</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-cyber/20 text-cyber font-semibold">Diagnóstico</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">Ideales para verificar cuánta RAM libre real queda disponible para el sistema y detectar si alguna app mantiene el procesador al 100%.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Performance, Hibernation & Debloat -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div class="p-2.5 rounded-xl bg-purple-500/15 text-purple-400">
+                            <i data-lucide="snowflake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Hibernación y Congelar Bloatware</h3>
+                            <p class="text-xs text-gray-400">Evita que apps pesadas revivan solas en segundo plano</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">Hail + Shizuku (Sin Root)</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">Nivel Avanzado</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">Permite "congelar" apps preinstaladas de fábrica que no se dejan desinstalar. Mientras están congeladas consumen 0% de RAM y 0% de CPU.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">Greenify / AppMgr III</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-android/20 text-android font-semibold">Clásico Confiable</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">Hiberna automáticamente redes sociales y tiendas cuando apagas la pantalla, y facilita limpiar la caché de todas tus apps de forma ordenada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Lite Apps Alternatives -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div class="p-2.5 rounded-xl bg-amber-500/15 text-amber-400">
+                            <i data-lucide="feather" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">Alternativas "Lite" Ultra Rápidas</h3>
+                            <p class="text-xs text-gray-400">Ahorra hasta 1.5 GB de almacenamiento y 400 MB de RAM</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="font-bold text-white text-sm">Facebook Lite</div>
+                            <p class="text-xs text-gray-400 mt-1">Pesa menos de 5 MB frente a los +400 MB de la app normal. Funciona fluido hasta en redes 3G.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="font-bold text-white text-sm">Via Browser / Opera Mini</div>
+                            <p class="text-xs text-gray-400 mt-1">Via pesa solo 2 MB y bloquea anuncios pesados que traban el navegador Chrome.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="font-bold text-white text-sm">Google Go / Maps Go</div>
+                            <p class="text-xs text-gray-400 mt-1">Diseñadas por Google específicamente para teléfonos Android Go de 1GB-2GB de RAM.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-darkbg-900/80 border border-white/5">
+                            <div class="font-bold text-white text-sm">NewPipe / YouTube Web</div>
+                            <p class="text-xs text-gray-400 mt-1">Reproduce videos sin sobrecargar la GPU ni mostrar anuncios pesados en pantalla.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: Extra Pro Tips -->
+        <section id="consejos" class="scroll-mt-24 space-y-6">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-android">Hábitos de Mantenimiento</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">4 Reglas de Oro para Evitar que se Vuelva Lento</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-t-2 border-t-android">
+                    <div class="w-10 h-10 rounded-xl bg-android/15 text-android flex items-center justify-center">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Regla del 20% Libre</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Nunca llenes el almacenamiento al 95%. La memoria flash necesita al menos un <strong>15% a 20% de espacio libre</strong> para usar memoria virtual y evitar congelamientos graves.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-t-2 border-t-cyber">
+                    <div class="w-10 h-10 rounded-xl bg-cyber/15 text-cyber flex items-center justify-center">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Reinicio Semanal</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Reinicia tu teléfono al menos <strong>una vez cada 7 días</strong>. Esto vacía la caché del kernel, libera fugas de memoria RAM y cierra servicios atascados.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-t-2 border-t-purple-400">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Cero Fondos Animados</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Usa un fondo de pantalla estático (preferiblemente oscuro) y elimina widgets innecesarios del clima o noticias que actualizan datos constantemente.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-t-2 border-t-amber-400">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="thermometer" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Evita el Calor al Usar</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        No juegues ni uses apps pesadas mientras cargas el celular. El calor activa el <em>Thermal Throttling</em>, reduciendo la velocidad de tu CPU a la mitad para protegerlo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-darkbg-900/90 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-android flex items-center justify-center text-darkbg-950 font-bold">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-white">OptiDroid</span>
+                <span class="text-xs text-gray-500">© 2026 Guía de Rendimiento Android</span>
+            </div>
+            <p class="text-xs text-gray-400 text-center sm:text-right">
+                Todos los ajustes son nativos de Android y 100% reversibles. No requiere acceso Root.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card border border-android/40 rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-android shrink-0"></i>
+            <span id="toast-msg" class="text-sm font-medium text-white">Ajuste actualizado</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATABASE OF ANDROID BRANDS & SPECIFIC TIPS
+        // ==========================================
+        const brandsData = [
+            {
+                id: 'samsung',
+                name: 'Samsung',
+                sub: 'Galaxy A / M / J • One UI',
+                os: 'One UI / One UI Core',
+                icon: 'smartphone',
+                desc: 'Los teléfonos Samsung de gama de entrada incluyen funciones pesadas como RAM Plus y efectos de desenfoque que saturan procesadores Exynos o Helio.',
+                specificSteps: [
+                    {
+                        id: 'sam-1',
+                        title: 'Desactivar "RAM Plus" (Memoria Virtual)',
+                        badge: 'Crítico en Samsung',
+                        impact: 'Alto impacto en fluidez',
+                        detail: 'Ve a Ajustes > Cuidado del dispositivo > Memoria > RAM Plus y selecciona "Desactivado" (o el mínimo posible) y reinicia. Usar almacenamiento interno lento como RAM causa tirones graves.'
+                    },
+                    {
+                        id: 'sam-2',
+                        title: 'Suspender aplicaciones profundamente',
+                        badge: 'One UI',
+                        impact: 'Ahorra RAM y Batería',
+                        detail: 'Ve a Ajustes > Cuidado del dispositivo > Batería > Límites de uso en segundo plano > Aplicaciones en suspensión profunda. Añade ahí todas las apps que no necesiten notificaciones inmediatas.'
+                    },
+                    {
+                        id: 'sam-3',
+                        title: 'Reducir transparencias y desenfoque',
+                        badge: 'Aceleración GPU',
+                        impact: 'Menos lag en panel rápido',
+                        detail: 'Ve a Ajustes > Accesibilidad > Mejoras de la visibilidad y activa "Reducir transparencia y desenfoque". Esto alivia muchísimo la carga gráfica al bajar la barra de notificaciones.'
+                    }
+                ]
+            },
+            {
+                id: 'xiaomi',
+                name: 'Xiaomi / Redmi / POCO',
+                sub: 'MIUI / HyperOS',
+                os: 'MIUI / HyperOS',
+                icon: 'zap',
+                desc: 'MIUI y HyperOS ejecutan servicios de publicidad interna (msa) y recomendaciones en carpetas que consumen memoria RAM constantemente.',
+                specificSteps: [
+                    {
+                        id: 'xia-1',
+                        title: 'Revocar autorización de "msa" y System Daemon',
+                        badge: 'Truco Estrella Xiaomi',
+                        impact: 'Elimina anuncios y lag',
+                        detail: 'Ve a Ajustes > Contraseñas y seguridad > Autorización y cancelación. Desactiva "msa" (MIUI System Ads) y "MiuiDaemon". Espera 10 segundos y pulsa Revocar.'
+                    },
+                    {
+                        id: 'xia-2',
+                        title: 'Desactivar Extensión de Memoria',
+                        badge: 'MIUI / HyperOS',
+                        impact: 'Evita congelamientos',
+                        detail: 'Ve a Ajustes > Ajustes adicionales > Extensión de memoria y selecciona "Desactivado". En memorias eMMC de gama baja, la extensión de memoria ralentiza el teléfono.'
+                    },
+                    {
+                        id: 'xia-3',
+                        title: 'Desactivar Bóveda de Aplicaciones y Carrusel',
+                        badge: 'Pantalla de Inicio',
+                        impact: 'Ahorra +150 MB RAM',
+                        detail: 'Mantén pulsado un espacio vacío en el escritorio > Ajustes > Más > Pantalla -1 y selecciona "Ninguno". También desactiva "Carrusel de fondos de pantalla" en Pantalla de bloqueo.'
+                    }
+                ]
+            },
+            {
+                id: 'motorola',
+                name: 'Motorola',
+                sub: 'Moto G / Moto E • MyUX / Hello UI',
+                os: 'MyUX / Hello UI',
+                icon: 'cpu',
+                desc: 'Aunque Motorola usa un Android muy limpio, sus servicios de telemetría "Moto" y la extensión de RAM suelen consumir recursos en modelos Moto E y Moto G básicos.',
+                specificSteps: [
+                    {
+                        id: 'mot-1',
+                        title: 'Desactivar "Expansión de RAM"',
+                        badge: 'MyUX / Hello UI',
+                        impact: 'Mayor velocidad de lectura',
+                        detail: 'Ve a Ajustes > Sistema > Rendimiento > Expansión de RAM y apágala. Reinicia el equipo para que trabaje únicamente con la memoria física rápida.'
+                    },
+                    {
+                        id: 'mot-2',
+                        title: 'Desactivar Pantalla Interactiva y Sugerencias',
+                        badge: 'Ahorro CPU',
+                        impact: 'Menos procesos activos',
+                        detail: 'Abre la app "Moto" > Pantalla > desactiva "Pantalla interactiva" (usa sensores continuamente) y en Ajustes > Pantalla de inicio desactiva las sugerencias de apps.'
+                    },
+                    {
+                        id: 'mot-3',
+                        title: 'Deshabilitar Moto Feedback y Diagnósticos',
+                        badge: 'Privacidad y RAM',
+                        impact: 'Menos uso de datos y CPU',
+                        detail: 'Ve a Ajustes > Privacidad > Diagnóstico y uso / Moto Feedback y desactiva el envío automático de diagnósticos en segundo plano.'
+                    }
+                ]
+            },
+            {
+                id: 'realme',
+                name: 'Realme',
+                sub: 'Serie C / Narzo • Realme UI',
+                os: 'Realme UI / Edition',
+                icon: 'flame',
+                desc: 'Realme UI incluye funciones inteligentes en barra lateral y pantalla dividida que sobrecargan los dispositivos de la serie C.',
+                specificSteps: [
+                    {
+                        id: 'rea-1',
+                        title: 'Desactivar Ampliación de RAM',
+                        badge: 'Realme UI',
+                        impact: 'Mejora respuesta táctil',
+                        detail: 'Ve a Ajustes > Acerca del dispositivo > RAM > Ampliación de RAM y desactívala (o déjala al mínimo) y reinicia el teléfono.'
+                    },
+                    {
+                        id: 'rea-2',
+                        title: 'Desactivar Barra Lateral Inteligente y Shelf',
+                        badge: 'Interfaz',
+                        impact: 'Libera RAM en escritorio',
+                        detail: 'Ve a Ajustes > Funciones especiales > Barra lateral inteligente y apágala. En Ajustes de pantalla de inicio, desactiva "Búsqueda global" o "Shelf" al deslizar hacia abajo.'
+                    }
+                ]
+            },
+            {
+                id: 'oppo',
+                name: 'OPPO',
+                sub: 'Serie A • ColorOS',
+                os: 'ColorOS',
+                icon: 'circle-dot',
+                desc: 'ColorOS gestiona agresivamente la batería, pero sus sugerencias de contenido y clonación de apps consumen valiosos megabytes en gama baja.',
+                specificSteps: [
+                    {
+                        id: 'opp-1',
+                        title: 'Apagar Ampliación de RAM en ColorOS',
+                        badge: 'ColorOS',
+                        impact: 'Reduce trabas al cambiar apps',
+                        detail: 'Ve a Ajustes > Acerca del dispositivo > RAM y desactiva el interruptor de Ampliación de RAM. Reinicia para aplicar.'
+                    },
+                    {
+                        id: 'opp-2',
+                        title: 'Congelar inicio automático de apps',
+                        badge: 'Gestión de RAM',
+                        impact: 'Evita saturación al encender',
+                        detail: 'Ve a Ajustes > Aplicaciones > Inicio automático y asegúrate de que ninguna red social o juego tenga permiso para iniciarse solo al prender el teléfono.'
+                    }
+                ]
+            },
+            {
+                id: 'vivo',
+                name: 'Vivo',
+                sub: 'Serie Y • Funtouch OS',
+                os: 'Funtouch OS',
+                icon: 'sparkles',
+                desc: 'Funtouch OS trae efectos dinámicos de animación y herramientas de juegos que conviene simplificar en los modelos Serie Y.',
+                specificSteps: [
+                    {
+                        id: 'viv-1',
+                        title: 'Desactivar RAM Extendida',
+                        badge: 'Funtouch OS',
+                        impact: 'Estabilidad del sistema',
+                        detail: 'Ve a Ajustes > RAM y espacio de almacenamiento > RAM > desactiva "RAM extendida" y reinicia el teléfono.'
+                    },
+                    {
+                        id: 'viv-2',
+                        title: 'Apagar Efectos Dinámicos',
+                        badge: 'GPU',
+                        impact: 'Desbloqueo más veloz',
+                        detail: 'Ve a Ajustes > Efectos dinámicos y desactiva las animaciones de reconocimiento facial, carga y encendido de pantalla.'
+                    }
+                ]
+            },
+            {
+                id: 'huawei',
+                name: 'Huawei / Honor',
+                sub: 'Serie Y / X • EMUI / MagicOS',
+                os: 'EMUI / MagicOS',
+                icon: 'shield',
+                desc: 'EMUI y MagicOS son sistemas bien optimizados, pero el servicio AppGallery, Celia y AI Search consumen recursos constantes en segundo plano.',
+                specificSteps: [
+                    {
+                        id: 'hua-1',
+                        title: 'Configurar Inicio de Aplicaciones Manual',
+                        badge: 'Optimizador',
+                        impact: 'Control total de RAM',
+                        detail: 'Abre la app "Optimizador" (o Ajustes > Batería) > Inicio de aplicaciones. Desactiva "Gestionar todo automáticamente" y quita el permiso de "Ejecutar en segundo plano" a apps no esenciales.'
+                    },
+                    {
+                        id: 'hua-2',
+                        title: 'Desactivar AI Search y Sugerencias',
+                        badge: 'EMUI / MagicOS',
+                        impact: 'Escritorio instantáneo',
+                        detail: 'Pellizca la pantalla de inicio > Ajustes de pantalla principal > desactiva "Sugerencias de aplicaciones" y "Huawei Today / Feed".'
+                    }
+                ]
+            },
+            {
+                id: 'tecno',
+                name: 'Tecno / Infinix / Itel',
+                sub: 'Spark / Hot / Smart • HiOS / XOS',
+                os: 'HiOS / XOS',
+                icon: 'layers',
+                desc: 'Los dispositivos Transsion (Tecno, Infinix, Itel) incluyen muchas apps propias (Palm Store, AHA Games, Hi Translate) que envían notificaciones constantes.',
+                specificSteps: [
+                    {
+                        id: 'tec-1',
+                        title: 'Usar el Congelador Nativo (Freezer)',
+                        badge: 'Herramienta Exclusiva',
+                        impact: 'Ahorra muchísima RAM',
+                        detail: 'Busca la app "Congelador" (Freezer) en tu cajón de aplicaciones. Mete dentro todas las apps que usas poco (tiendas, bancos, juegos) para que no consuman RAM ni datos.'
+                    },
+                    {
+                        id: 'tec-2',
+                        title: 'Desactivar MemFusion y Smart Panel',
+                        badge: 'HiOS / XOS',
+                        impact: 'Menos lag',
+                        detail: 'Ve a Ajustes > Mi teléfono > RAM (MemFusion) y desactívalo. Luego ve a Ajustes > Funciones especiales > Panel inteligente y apágalo.'
+                    },
+                    {
+                        id: 'tec-3',
+                        title: 'Silenciar Palm Store y AHA Games',
+                        badge: 'Bloqueo Bloatware',
+                        impact: 'Adiós spam y procesos',
+                        detail: 'Ve a Ajustes > Aplicaciones > busca Palm Store, AHA Games y Carlcare > Notificaciones (desactivar) y Batería > Restringido.'
+                    }
+                ]
+            },
+            {
+                id: 'zte',
+                name: 'ZTE / Nubia',
+                sub: 'Blade • MyOS',
+                os: 'MyOS',
+                icon: 'cpu',
+                desc: 'Los ZTE Blade de gama de entrada requieren limpieza de apps de operadora y ajuste de ahorro de energía inteligente.',
+                specificSteps: [
+                    {
+                        id: 'zte-1',
+                        title: 'Activar Asistente de Energía Inteligente',
+                        badge: 'MyOS',
+                        impact: 'Cierra procesos zombis',
+                        detail: 'Ve a Ajustes > Batería > Gestión de energía de aplicaciones y activa la "Limpieza automática al bloquear pantalla" para apps pesadas.'
+                    },
+                    {
+                        id: 'zte-2',
+                        title: 'Desactivar ZTE Locker / Revista de bloqueo',
+                        badge: 'Pantalla',
+                        impact: 'Desbloqueo sin retraso',
+                        detail: 'Ve a Ajustes > Pantalla de bloqueo y desactiva el cambio automático de fondos de pantalla en línea.'
+                    }
+                ]
+            },
+            {
+                id: 'lg',
+                name: 'LG',
+                sub: 'Serie K / Q • LG UX',
+                os: 'LG UX',
+                icon: 'smartphone',
+                desc: 'Los teléfonos LG Serie K sufren de acumulación de archivos temporales; su herramienta Smart Cleaning nativa es clave.',
+                specificSteps: [
+                    {
+                        id: 'lg-1',
+                        title: 'Ejecutar Smart Cleaning y Optimizar Teléfono',
+                        badge: 'LG UX',
+                        impact: 'Libera caché del sistema',
+                        detail: 'Ve a Ajustes > Extensiones > Smart Cleaning. Limpia archivos temporales y activa "Optimizar teléfono" para detener apps inactivas.'
+                    },
+                    {
+                        id: 'lg-2',
+                        title: 'Desactivar Smart Bulletin',
+                        badge: 'Escritorio',
+                        impact: 'Menos consumo de RAM',
+                        detail: 'Ve a Ajustes > Pantalla > Pantalla principal y desactiva "Smart Bulletin" (la pantalla izquierda de tarjetas).'
+                    }
+                ]
+            },
+            {
+                id: 'sony',
+                name: 'Sony',
+                sub: 'Xperia L / Ace • Xperia UI',
+                os: 'Xperia UI',
+                icon: 'tv',
+                desc: 'Sony mantiene una interfaz muy cercana a Android puro, donde el modo STAMINA ayuda a controlar procesos en segundo plano.',
+                specificSteps: [
+                    {
+                        id: 'son-1',
+                        title: 'Configurar Modo STAMINA equilibrado',
+                        badge: 'Xperia UI',
+                        impact: 'Limita actividad en fondo',
+                        detail: 'Ve a Ajustes > Batería > Modo STAMINA y elige "Preferir rendimiento" o "Equilibrado" para restringir sincronizaciones innecesarias.'
+                    }
+                ]
+            },
+            {
+                id: 'nokia',
+                name: 'Nokia',
+                sub: 'Serie C / G • Android One / Go',
+                os: 'Android Puro / Go',
+                icon: 'shield-check',
+                desc: 'Nokia utiliza Android limpio o Android Go, por lo que no tiene capas pesadas, pero necesita controlar las apps de Google.',
+                specificSteps: [
+                    {
+                        id: 'nok-1',
+                        title: 'Desactivar Google Discover a la izquierda',
+                        badge: 'Quickstep',
+                        impact: 'Ahorra RAM y CPU',
+                        detail: 'Mantén pulsado un espacio vacío en la pantalla de inicio > Ajustes de pantalla de inicio > desactiva "Mostrar app de Google".'
+                    }
+                ]
+            },
+            {
+                id: 'oneplus',
+                name: 'OnePlus',
+                sub: 'Nord N • OxygenOS',
+                os: 'OxygenOS',
+                icon: 'zap',
+                desc: 'Los OnePlus Nord de gama de entrada comparten base con ColorOS y se benefician de apagar la expansión de RAM.',
+                specificSteps: [
+                    {
+                        id: 'one-1',
+                        title: 'Desactivar Expansión de RAM y Inicio Rápido',
+                        badge: 'OxygenOS',
+                        impact: 'Mayor agilidad',
+                        detail: 'Ve a Ajustes > Acerca del dispositivo > RAM > desactiva Expansión de RAM. En Funciones especiales, desactiva el Inicio rápido.'
+                    }
+                ]
+            },
+            {
+                id: 'pixel',
+                name: 'Google Pixel',
+                sub: 'Serie A • Pixel UI',
+                os: 'Pixel Experience',
+                icon: 'chrome',
+                desc: 'En modelos Pixel más antiguos con menos RAM, desactivar efectos de brillo y sugerencias mejora notablemente la autonomía y fluidez.',
+                specificSteps: [
+                    {
+                        id: 'pix-1',
+                        title: 'Desactivar Conectividad Adaptable y Brillo Adaptable',
+                        badge: 'Pixel UI',
+                        impact: 'Menos procesos de IA',
+                        detail: 'Ve a Ajustes > Red e Internet > Conectividad adaptable (desactivar) para evitar que el módem cambie constantemente entre redes.'
+                    }
+                ]
+            },
+            {
+                id: 'aosp',
+                name: 'Otro / Android Puro',
+                sub: 'Alcatel, TCL, Lenovo, Cubot, Umidigi...',
+                os: 'Android Puro / AOSP / Go',
+                icon: 'grid',
+                desc: 'Ideal para cualquier teléfono con Android estándar, Android Go o marcas alternativas. Nos enfocaremos en optimizar el núcleo del sistema.',
+                specificSteps: [
+                    {
+                        id: 'aos-1',
+                        title: 'Activar Ahorro de Datos Inteligente',
+                        badge: 'Red y CPU',
+                        impact: 'Bloquea tráfico oculto',
+                        detail: 'Ve a Ajustes > Red e Internet > Ahorro de datos y actívalo. Esto impide que las apps envíen y reciban datos mientras no las estás usando en pantalla.'
+                    },
+                    {
+                        id: 'aos-2',
+                        title: 'Desactivar Digital Wellbeing (Bienestar Digital)',
+                        badge: 'Truco Oculto',
+                        impact: 'Ahorra batería y CPU',
+                        detail: 'Ve a Ajustes > Bienestar digital y control parental > menú de 3 puntos > Administrar tus datos > desactiva "Uso diario del dispositivo". Dejará de rastrear cada segundo de uso.'
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. UNIVERSAL STEPS FOR ALL ANDROID DEVICES
+        // ==========================================
+        const universalSteps = [
+            {
+                id: 'uni-1',
+                title: 'Activar Opciones de Desarrollador',
+                badge: 'Paso Base',
+                impact: 'Desbloquea ajustes ocultos',
+                detail: 'Ve a Ajustes > Acerca del teléfono > Información de software y pulsa 7 veces seguidas sobre "Número de compilación" hasta ver el mensaje "¡Ya eres desarrollador!".'
+            },
+            {
+                id: 'uni-2',
+                title: 'Acelerar Animaciones a 0.5x (o Desactivar)',
+                badge: 'Opciones de Desarrollador',
+                impact: 'Sensación de velocidad x2',
+                detail: 'Entra en Ajustes > Sistema > Opciones de desarrollador. Busca las 3 escalas: "Escala de animación de ventana", "Escala de transición-animación" y "Escala de duración de animador". Cámbialas de 1x a 0.5x (o Animación desactivada).'
+            },
+            {
+                id: 'uni-3',
+                title: 'Limitar Procesos en Segundo Plano',
+                badge: 'Opciones de Desarrollador',
+                impact: 'Libera RAM crítica',
+                detail: 'Dentro de Opciones de desarrollador, baja hasta la sección Aplicaciones > "Límite de procesos en segundo plano" y selecciona "Máximo 2 procesos" o "Máximo 3 procesos".'
+            },
+            {
+                id: 'uni-4',
+                title: 'Deshabilitar Bloatware (Apps de Fábrica Inútiles)',
+                badge: 'Almacenamiento y RAM',
+                impact: 'Recupera hasta 1 GB',
+                detail: 'Ve a Ajustes > Aplicaciones > Ver todas. Entra en apps preinstaladas que no uses (ej. juegos demo, apps de operadora, Google TV, Meet) > pulsa "Forzar detención", "Almacenamiento > Borrar datos" y luego "Inhabilitar".'
+            },
+            {
+                id: 'uni-5',
+                title: 'Desactivar Auto-reproducción en Google Play Store',
+                badge: 'Google Play',
+                impact: 'Evita descargas que traban el cel',
+                detail: 'Abre Play Store > tu foto de perfil > Ajustes > Preferencias de red > selecciona "No actualizar aplicaciones automáticamente" y "No reproducir videos automáticamente". Así no se congelará cuando te conectes al Wi-Fi.'
+            },
+            {
+                id: 'uni-6',
+                title: 'Restringir Batería a Apps Pesadas',
+                badge: 'Gestión de Energía',
+                impact: 'Controla apps vampiro',
+                detail: 'Mantén pulsado el ícono de apps pesadas (TikTok, Instagram, Facebook, Juegos) > Info de la app (ⓘ) > Batería > selecciona "Restringida". Solo funcionarán cuando tú las abras.'
+            },
+            {
+                id: 'uni-7',
+                title: 'Desactivar Búsqueda de Wi-Fi y Bluetooth en Fondo',
+                badge: 'Ubicación',
+                impact: 'Menos ciclos de CPU',
+                detail: 'Ve a Ajustes > Ubicación > Servicios de ubicación (o Búsqueda) y desactiva "Búsqueda de redes Wi-Fi" y "Búsqueda de dispositivos Bluetooth".'
+            }
+        ];
+
+        // ==========================================
+        // 3. STATE MANAGEMENT & LOCALSTORAGE
+        // ==========================================
+        let selectedBrandId = localStorage.getItem('optidroid_brand') || 'samsung';
+        let completedSteps = JSON.parse(localStorage.getItem('optidroid_completed')) || [];
+        let currentFilter = 'all';
+
+        // ==========================================
+        // 4. RENDER FUNCTIONS
+        // ==========================================
+        function renderBrands(filterText = '') {
+            const grid = document.getElementById('brands-grid');
+            grid.innerHTML = '';
+
+            const filtered = brandsData.filter(b => 
+                b.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                b.sub.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            filtered.forEach(brand => {
+                const isSelected = brand.id === selectedBrandId;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectBrand(brand.id);
+                btn.className = `brand-btn text-left p-4 rounded-2xl glass-card border transition-all flex flex-col justify-between gap-2 hover:border-android/50 ${isSelected ? 'active' : 'border-white/10'}`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-android text-darkbg-950' : 'bg-darkbg-700 text-gray-300'} flex items-center justify-center transition-colors">
+                            <i data-lucide="${brand.icon}" class="w-4 h-4"></i>
+                        </div>
+                        ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-android animate-ping"></span>' : ''}
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm sm:text-base text-white leading-tight">${brand.name}</div>
+                        <div class="text-[11px] text-gray-400 mt-0.5 line-clamp-1">${brand.sub}</div>
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+
+            lucide.createIcons();
+        }
+
+        function selectBrand(brandId) {
+            selectedBrandId = brandId;
+            localStorage.setItem('optidroid_brand', brandId);
+            
+            const searchInput = document.getElementById('brand-search');
+            renderBrands(searchInput ? searchInput.value : '');
+            renderGuide();
+            showToast(`Guía adaptada para ${getSelectedBrand().name}`);
+        }
+
+        function getSelectedBrand() {
+            return brandsData.find(b => b.id === selectedBrandId) || brandsData[0];
+        }
+
+        function filterSteps(type) {
+            currentFilter = type;
+            
+            // Update tab styles
+            ['all', 'brand', 'universal'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === type) {
+                    btn.className = 'step-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-android text-darkbg-950 transition-all';
+                } else {
+                    btn.className = 'step-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-darkbg-800 text-gray-300 hover:bg-darkbg-700 border border-white/10 transition-all';
+                }
+            });
+
+            renderGuide();
+        }
+
+        function renderGuide() {
+            const brand = getSelectedBrand();
+            
+            // Update Banner Header
+            document.getElementById('selected-os-badge').textContent = brand.os;
+            document.getElementById('selected-brand-title').textContent = `Guía de Optimización: ${brand.name}`;
+            document.getElementById('selected-brand-desc').textContent = brand.desc;
+
+            // Combine steps with category tags
+            const brandTagged = brand.specificSteps.map(s => ({ ...s, type: 'brand' }));
+            const universalTagged = universalSteps.map(s => ({ ...s, type: 'universal' }));
+            const allActiveSteps = [...brandTagged, ...universalTagged];
+
+            // Filter based on active tab
+            const visibleSteps = allActiveSteps.filter(step => {
+                if (currentFilter === 'all') return true;
+                return step.type === currentFilter;
+            });
+
+            const container = document.getElementById('steps-container');
+            container.innerHTML = '';
+
+            visibleSteps.forEach((step, index) => {
+                const isDone = completedSteps.includes(step.id);
+                const isBrandSpecific = step.type === 'brand';
+
+                const card = document.createElement('div');
+                card.onclick = () => toggleStep(step.id);
+                card.className = `step-card cursor-pointer glass-card rounded-2xl p-5 sm:p-6 border border-white/10 flex items-start gap-4 select-none ${isDone ? 'step-completed' : ''}`;
+
+                card.innerHTML = `
+                    <div class="pt-0.5 shrink-0">
+                        <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${isDone ? 'bg-android border-android text-darkbg-950' : 'border-gray-500 bg-darkbg-900'}">
+                            ${isDone ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+                        </div>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md ${isBrandSpecific ? 'bg-cyber/15 text-cyber border border-cyber/30' : 'bg-white/10 text-gray-300'}">
+                                ${step.badge}
+                            </span>
+                            <span class="text-[11px] font-medium text-android flex items-center gap-1">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> ${step.impact}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg ${isDone ? 'line-through text-gray-400' : 'text-white'}">
+                            ${step.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            ${step.detail}
+                        </p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress(allActiveSteps);
+            lucide.createIcons();
+        }
+
+        function toggleStep(stepId) {
+            if (completedSteps.includes(stepId)) {
+                completedSteps = completedSteps.filter(id => id !== stepId);
+            } else {
+                completedSteps.push(stepId);
+                showToast('¡Paso completado! Fluidez mejorada');
+            }
+            localStorage.setItem('optidroid_completed', JSON.stringify(completedSteps));
+            renderGuide();
+        }
+
+        function updateProgress(allActiveSteps) {
+            const total = allActiveSteps.length;
+            const doneCount = allActiveSteps.filter(s => completedSteps.includes(s.id)).length;
+            const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            // Update UI elements
+            document.getElementById('header-progress-text').textContent = `${percent}%`;
+            document.getElementById('top-progress-bar').style.width = `${percent}%`;
+            document.getElementById('card-progress-percent').textContent = `${percent}%`;
+            document.getElementById('card-progress-bar').style.width = `${percent}%`;
+            document.getElementById('steps-counter').textContent = `${doneCount} de ${total} pasos completados`;
+
+            const statusLabel = document.getElementById('status-label');
+            if (percent === 0) {
+                statusLabel.textContent = 'Sin iniciar';
+                statusLabel.className = 'text-gray-400 font-medium';
+            } else if (percent < 50) {
+                statusLabel.textContent = 'En progreso';
+                statusLabel.className = 'text-cyber font-medium';
+            } else if (percent < 100) {
+                statusLabel.textContent = '¡Casi listo!';
+                statusLabel.className = 'text-android font-semibold';
+            } else {
+                statusLabel.textContent = '¡Optimización Máxima!';
+                statusLabel.className = 'text-android font-bold';
+            }
+        }
+
+        function resetProgress() {
+            completedSteps = [];
+            localStorage.setItem('optidroid_completed', JSON.stringify(completedSteps));
+            renderGuide();
+            showToast('Progreso reiniciado');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            msgEl.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Search input listener
+        document.getElementById('brand-search').addEventListener('input', (e) => {
+            renderBrands(e.target.value);
+        });
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBrands();
+            renderGuide();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
